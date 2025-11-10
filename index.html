@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Awab's First Year Journey 💙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+            background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "👶";
+            font-size: 8rem;
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            opacity: 0.1;
+            transform: translateY(-50%);
+        }
+        
+        .hero::after {
+            content: "🎈";
+            font-size: 6rem;
+            position: absolute;
+            top: 30%;
+            right: 10%;
+            opacity: 0.1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Audio Player */
+        .audio-player {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 15px 25px;
+            margin: 20px auto;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .audio-player p {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        audio {
+            width: 100%;
+            height: 40px;
+            border-radius: 20px;
+        }
+        
+        /* Timeline Section */
+        .timeline {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-header h2 {
+            font-size: 2.5rem;
+            color: #0066cc;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Month Cards */
+        .month-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .month-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+        }
+        
+        .month-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .month-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #4facfe;
+        }
+        
+        .month-content {
+            padding: 1.5rem;
+        }
+        
+        .month-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 0.5rem;
+        }
+        
+        .month-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .month-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .month-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4facfe;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .view-button {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .view-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .month-card {
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Awab's First Year Adventure 🌟</h1>
+        <p>Watch our little hero grow month by month - from tiny fingers to first steps!</p>
+        
+        <!-- Audio Player -->
+        <div class="audio-player">
+            <p>🎵 Awab's Special Music 🎵</p>
+            <audio controls autoplay loop>
+                <source src="audio/Elhob.Elly.Benna-Hla.Roushdy-MaTb3aa.Com.mp3" type="audio/mpeg">
+                <source src="audio/Elhob.Elly.Benna-Hla.Roushdy-MaTb3aa.Com.mp3" type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <div class="timeline-header">
+            <h2>Monthly Milestones 🎯</h2>
+            <p>Each month brings new wonders and discoveries</p>
+        </div>
+        
+        <div class="timeline-grid">
+            <!-- Month 1 -->
+            <div class="month-card floating">
+                <img src="img/IMG-20251030-WA0111.jpg" alt="Month 1" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">01</div>
+                    <h3 class="month-title">Newborn Wonder 👶</h3>
+                    <p class="month-description">Tiny fingers, sleepy smiles, and getting to know the world. Our first month together was magical!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">3.5kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">52cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-one.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="month-card floating" style="animation-delay: 0.2s;">
+                <img src="img/IMG-20251108-WA0046.jpg" alt="Month 2" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">02</div>
+                    <h3 class="month-title">First Smiles 😊</h3>
+                    <p class="month-description">Real smiles begin, recognizing faces, and cooing sounds. You started to recognize us!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">4.8kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">56cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-two.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="month-card floating" style="animation-delay: 0.4s;">
+                <img src="img/IMG-20251108-WA0075.jpg" alt="Month 3" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">03</div>
+                    <h3 class="month-title">Head Control 💪</h3>
+                    <p class="month-description">Holding head up, discovering hands, and laughing out loud. Your personality shines!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">6.0kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">60cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-three.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 4 -->
+            <div class="month-card floating" style="animation-delay: 0.6s;">
+                <img src="img/IMG-20251108-WA0089.jpg" alt="Month 4" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">04</div>
+                    <h3 class="month-title">Rolling Over 🔄</h3>
+                    <p class="month-description">First rolls, grabbing toys, and babbling conversations. You're becoming so active!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">6.8kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">63cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-four.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 5 -->
+            <div class="month-card floating" style="animation-delay: 0.8s;">
+                <img src="img/IMG-20251108-WA0097.jpg" alt="Month 5" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">05</div>
+                    <h3 class="month-title">Sitting Up 🪑</h3>
+                    <p class="month-description">Supported sitting, exploring feet, and first solid foods. You love tasting new things!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">7.5kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">65cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-five.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 6 -->
+            <div class="month-card floating" style="animation-delay: 1s;">
+                <img src="img/IMG-20251108-WA0111.jpg" alt="Month 6" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">06</div>
+                    <h3 class="month-title">Half Birthday 🎉</h3>
+                    <p class="month-description">Sitting independently, teething begins, and recognizing names. Half a year already!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">8.2kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">67cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-six.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 7 -->
+            <div class="month-card floating" style="animation-delay: 1.2s;">
+                <img src="img/IMG-20251108-WA0130.jpg" alt="Month 7" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">07</div>
+                    <h3 class="month-title">Crawling Start 🐢</h3>
+                    <p class="month-description">First crawling attempts, saying "mama", and exploring everything. You're so curious!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">8.7kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">69cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-seven.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 8 -->
+            <div class="month-card floating" style="animation-delay: 1.4s;">
+                <img src="img/IMG-20251108-WA0123.jpg" alt="Month 8" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">08</div>
+                    <h3 class="month-title">Fast Crawler 🚀</h3>
+                    <p class="month-description">Quick crawling, pulling to stand, and understanding "no". You're getting so fast!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">9.1kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">71cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-eight.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 9 -->
+            <div class="month-card floating" style="animation-delay: 1.6s;">
+                <img src="img/IMG-20251108-WA0114.jpg" alt="Month 9" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">09</div>
+                    <h3 class="month-title">Standing Strong 💪</h3>
+                    <p class="month-description">Cruising furniture, first words, and clapping hands. You love to stand up!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">9.5kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">72cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-nine.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 10 -->
+            <div class="month-card floating" style="animation-delay: 1.8s;">
+                <img src="img/IMG-20251108-WA0138.jpg" alt="Month 10" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">10</div>
+                    <h3 class="month-title">Walking Practice 🚶</h3>
+                    <p class="month-description">Walking with support, feeding yourself, and understanding simple commands.</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">9.8kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">73cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-ten.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 11 -->
+            <div class="month-card floating" style="animation-delay: 2s;">
+                <img src="img/IMG-20251108-WA0146.jpg" alt="Month 11" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">11</div>
+                    <h3 class="month-title">First Steps 👣</h3>
+                    <p class="month-description">First independent steps, more words, and showing preferences. You're walking!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">10.2kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">74cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-eleven.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+
+            <!-- Month 12 -->
+            <div class="month-card floating" style="animation-delay: 2.2s;">
+                <img src="img/IMG-20251108-WA0156.jpg" alt="Month 12" class="month-image">
+                <div class="month-content">
+                    <div class="month-number">12</div>
+                    <h3 class="month-title">First Birthday 🎂</h3>
+                    <p class="month-description">Walking confidently, saying many words, and celebrating one amazing year!</p>
+                    <div class="month-stats">
+                        <div class="stat">
+                            <div class="stat-value">10.5kg</div>
+                            <div class="stat-label">Weight</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">75cm</div>
+                            <div class="stat-label">Height</div>
+                        </div>
+                    </div>
+                    <a href="/month-twelve.html" class="view-button">See Memories</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Audio auto-play with interaction fallback
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.querySelector('audio');
+            
+            function startAudio() {
+                audio.play().catch(error => {
+                    // If autoplay is blocked, start on user interaction
+                    const startOnInteraction = () => {
+                        audio.play();
+                        document.removeEventListener('click', startOnInteraction);
+                        document.removeEventListener('touchstart', startOnInteraction);
+                    };
+                    
+                    document.addEventListener('click', startOnInteraction);
+                    document.addEventListener('touchstart', startOnInteraction);
+                });
+            }
+            
+            startAudio();
+        });
+    </script>
+</body>
+</html>
